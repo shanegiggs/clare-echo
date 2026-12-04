@@ -2075,10 +2075,12 @@ ${siteHeader('')}
         <div class="sb-hero-copy">
           <p class="kicker kicker--gold">${ico.lock}Subscribe</p>
           <h1 id="sb-title">Subscribe now to The Clare Echo</h1>
-          <p class="sb-big">For just <b>${PLANS.annual.price}</b></p>
+          <p class="sb-big">For just <b>${PLANS.monthly.price}</b> a month</p>
+          <p class="sb-coffee">Less than the price of a cup of coffee.</p>
           <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
+          <p class="sb-small">${PLANS.monthly.price} a month for your first six months, then &euro;8 a month. Or ${PLANS.annual.price} a year. Cancel anytime.</p>
         </div>
-        ${adPh('Illustration', 'sb-art')}
+        <img class="sb-art" src="{{B}}assets/img/sb-hero.webp" width="1080" height="1080" alt="A reader smiling at her phone with a coffee in hand" fetchpriority="high">
       </div>
       ${sbPlans('plans')}
       <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
@@ -2109,7 +2111,7 @@ ${siteHeader('')}
     <div class="wrap">
       <header class="sb-sh">
         <p class="kicker kicker--paper">What you get</p>
-        <h2>More of Clare, for less than a cuppa a week.</h2>
+        <h2>More of Clare, every single day.</h2>
       </header>
       <ul class="sb-why">
         ${SB_WHY.map(([i, t, d]) => `<li><span class="sb-ico">${SB_ICO[i]}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n        ')}
