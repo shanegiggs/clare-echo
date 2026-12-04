@@ -2032,22 +2032,29 @@ const SB_FAQ = [
   ['Is the printed paper still free?', 'Yes. The Clare Echo is free every Thursday. A subscription unlocks our premium journalism online.']
 ];
 
-// the plan card: annual leads, monthly sits underneath as the alternative
-function sbPlan(id) {
-  return `<div class="sb-plan" id="${id}">
-          <div class="sb-plan-top">
-            <p class="sb-plan-label">Annual</p>
-            <span class="sb-badge">Best value</span>
-          </div>
-          <p class="sb-price"><span class="sb-price-sm">For just</span><b>${PLANS.annual.price}</b><span class="sb-per">a year</span></p>
-          <p class="sb-week">That&rsquo;s less than &euro;${(Math.ceil(SB_WEEK * 100) / 100).toFixed(2)} a week.</p>
-          <a class="btn sb-btn btn--lg btn--block" href="#">Subscribe now${ico.arrow}</a>
-          <div class="sb-monthly">
-            <p><b>Prefer to pay monthly?</b> Get your first six months for ${PLANS.monthly.price} a month, then &euro;8 per month after.</p>
-            <a class="btn btn--ghost btn--block" href="#">Choose monthly</a>
-          </div>
-          <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
-        </div>`;
+// the two plan cards, side by side: annual leads, monthly is the alternative
+const SB_INCL = ['Full access to every premium article', 'A cleaner reading experience', 'Our newsletter'];
+function sbCard(o) {
+  return `<article class="sb-card${o.lead ? ' sb-card--lead' : ''}">
+          <p class="sb-tab">${o.tab}</p>
+          <h3 class="sb-card-name">${o.name}</h3>
+          <p class="sb-card-price">${o.pre} <b>${o.price}</b>/${o.per}</p>
+          <p class="sb-card-for">${o.for}</p>
+          <ul class="sb-card-list">
+            ${[...SB_INCL, ...o.extra].map(t => `<li>${ico.check}${t}</li>`).join('\n            ')}
+          </ul>
+          <a class="btn ${o.lead ? 'sb-btn' : 'btn--primary'} btn--lg btn--block" href="#">${o.cta}${ico.arrow}</a>
+        </article>`;
+}
+function sbPlans(id) {
+  return `<div class="sb-cards" id="${id}">
+        ${sbCard({ lead: true, tab: 'Best value', name: 'Annual', pre: 'Just', price: PLANS.annual.price, per: 'year',
+          for: `That&rsquo;s less than &euro;${(Math.ceil(SB_WEEK * 100) / 100).toFixed(2)} a week`,
+          extra: [`One payment of ${PLANS.annual.price} a year. Cancel anytime.`], cta: 'Subscribe now' })}
+        ${sbCard({ tab: 'Pay monthly', name: 'Monthly', pre: 'Only', price: PLANS.monthly.price, per: 'month',
+          for: 'for your first six months',
+          extra: [`${PLANS.monthly.price} a month for six months, then &euro;8 a month. Cancel anytime.`], cta: 'Choose monthly' })}
+      </div>`;
 }
 
 function buildSubscribe() {
@@ -2061,22 +2068,20 @@ ${siteHeader('')}
 
 <main id="main" class="sb">
 
-  <!-- Hero: the price is the headline act -->
+  <!-- Hero: headline and price on top, the two plans underneath -->
   <section class="sb-hero" aria-labelledby="sb-title">
-    <div class="wrap sb-hero-grid">
-      <div class="sb-hero-copy">
-        <p class="kicker kicker--gold">${ico.lock}Subscribe</p>
-        <h1 id="sb-title">Subscribe now to The Clare Echo.</h1>
-        <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
-        <ul class="sb-ticks">
-          <li>${ico.check}Full access to every premium article</li>
-          <li>${ico.check}A cleaner reading experience</li>
-          <li>${ico.check}Independent local journalism, safeguarded</li>
-        </ul>
-      </div>
-      ${sbPlan('plans')}
-    </div>
     <div class="wrap">
+      <div class="sb-top">
+        <div class="sb-hero-copy">
+          <p class="kicker kicker--gold">${ico.lock}Subscribe</p>
+          <h1 id="sb-title">Subscribe now to The Clare Echo</h1>
+          <p class="sb-big">For just <b>${PLANS.annual.price}</b></p>
+          <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
+        </div>
+        ${adPh('Illustration', 'sb-art')}
+      </div>
+      ${sbPlans('plans')}
+      <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
       <ul class="sb-trust" aria-label="Why it&rsquo;s safe to subscribe">
         <li>${SB_ICO.x}<span><b>Cancel anytime</b>T&amp;Cs apply</span></li>
         <li>${SB_ICO.card}<span><b>Secure checkout</b>Pay by card</span></li>
@@ -2099,11 +2104,11 @@ ${siteHeader('')}
     </div>
   </section>
 
-  <!-- Benefits -->
-  <section class="band">
+  <!-- Benefits: the all-blue break -->
+  <section class="band sb-blue">
     <div class="wrap">
       <header class="sb-sh">
-        <p class="kicker">What you get</p>
+        <p class="kicker kicker--paper">What you get</p>
         <h2>More of Clare, for less than a cuppa a week.</h2>
       </header>
       <ul class="sb-why">

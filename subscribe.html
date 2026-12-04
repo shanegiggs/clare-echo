@@ -86,35 +86,47 @@
 
 <main id="main" class="sb">
 
-  <!-- Hero: the price is the headline act -->
+  <!-- Hero: headline and price on top, the two plans underneath -->
   <section class="sb-hero" aria-labelledby="sb-title">
-    <div class="wrap sb-hero-grid">
-      <div class="sb-hero-copy">
-        <p class="kicker kicker--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Subscribe</p>
-        <h1 id="sb-title">Subscribe now to The Clare Echo.</h1>
-        <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
-        <ul class="sb-ticks">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Full access to every premium article</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>A cleaner reading experience</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Independent local journalism, safeguarded</li>
-        </ul>
-      </div>
-      <div class="sb-plan" id="plans">
-          <div class="sb-plan-top">
-            <p class="sb-plan-label">Annual</p>
-            <span class="sb-badge">Best value</span>
-          </div>
-          <p class="sb-price"><span class="sb-price-sm">For just</span><b>&euro;69.99</b><span class="sb-per">a year</span></p>
-          <p class="sb-week">That&rsquo;s less than &euro;1.35 a week.</p>
-          <a class="btn sb-btn btn--lg btn--block" href="#">Subscribe now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-          <div class="sb-monthly">
-            <p><b>Prefer to pay monthly?</b> Get your first six months for &euro;3 a month, then &euro;8 per month after.</p>
-            <a class="btn btn--ghost btn--block" href="#">Choose monthly</a>
-          </div>
-          <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
-        </div>
-    </div>
     <div class="wrap">
+      <div class="sb-top">
+        <div class="sb-hero-copy">
+          <p class="kicker kicker--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Subscribe</p>
+          <h1 id="sb-title">Subscribe now to The Clare Echo</h1>
+          <p class="sb-big">For just <b>&euro;69.99</b></p>
+          <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
+        </div>
+        <div class="ad-ph sb-art"><span class="ad-ph-tag">Placeholder</span><span class="ad-ph-label">Illustration</span></div>
+      </div>
+      <div class="sb-cards" id="plans">
+        <article class="sb-card sb-card--lead">
+          <p class="sb-tab">Best value</p>
+          <h3 class="sb-card-name">Annual</h3>
+          <p class="sb-card-price">Just <b>&euro;69.99</b>/year</p>
+          <p class="sb-card-for">That&rsquo;s less than &euro;1.35 a week</p>
+          <ul class="sb-card-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Full access to every premium article</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>A cleaner reading experience</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Our newsletter</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>One payment of &euro;69.99 a year. Cancel anytime.</li>
+          </ul>
+          <a class="btn sb-btn btn--lg btn--block" href="#">Subscribe now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </article>
+        <article class="sb-card">
+          <p class="sb-tab">Pay monthly</p>
+          <h3 class="sb-card-name">Monthly</h3>
+          <p class="sb-card-price">Only <b>&euro;3</b>/month</p>
+          <p class="sb-card-for">for your first six months</p>
+          <ul class="sb-card-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Full access to every premium article</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>A cleaner reading experience</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Our newsletter</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>&euro;3 a month for six months, then &euro;8 a month. Cancel anytime.</li>
+          </ul>
+          <a class="btn btn--primary btn--lg btn--block" href="#">Choose monthly<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </article>
+      </div>
+      <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
       <ul class="sb-trust" aria-label="Why it&rsquo;s safe to subscribe">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><span><b>Cancel anytime</b>T&amp;Cs apply</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span><b>Secure checkout</b>Pay by card</span></li>
@@ -137,11 +149,11 @@
     </div>
   </section>
 
-  <!-- Benefits -->
-  <section class="band">
+  <!-- Benefits: the all-blue break -->
+  <section class="band sb-blue">
     <div class="wrap">
       <header class="sb-sh">
-        <p class="kicker">What you get</p>
+        <p class="kicker kicker--paper">What you get</p>
         <h2>More of Clare, for less than a cuppa a week.</h2>
       </header>
       <ul class="sb-why">
