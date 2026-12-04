@@ -1,0 +1,128 @@
+/* ==========================================================================
+   The Clare Echo — Subscribe
+   Loaded on subscribe.html only, after advertise.css (which supplies the
+   shared atoms: .btn--lg, .ad-ph, .tbc). Gold is the subscription colour,
+   matching the header's Subscribe pill; blue stays the brand.
+   ========================================================================== */
+
+#main.sb{padding-top:0;}
+
+/* gold call to action, as in the header */
+.sb-btn{background:var(--gold);color:#fff;}
+.sb-btn:hover{background:#9E7322;}
+
+.sb-sh{margin-bottom:clamp(28px,3.6vw,42px);max-width:720px;}
+.sb-sh h2,.sb-letter h2,.sb-cta h2{margin-top:12px;font-size:clamp(28px,3.8vw,46px);letter-spacing:-.036em;line-height:1.04;}
+
+/* ---------- hero ---------- */
+.sb-hero{position:relative;overflow:hidden;background:var(--paper);
+  padding-block:clamp(48px,6vw,88px) clamp(28px,3.6vw,44px);}
+.sb-hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(50% 70% at 88% 10%,rgba(184,134,43,.12),transparent 62%),
+             radial-gradient(40% 60% at 0% 100%,rgba(0,128,255,.06),transparent 70%);}
+.sb-hero > .wrap{position:relative;}
+.sb-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,420px);gap:clamp(32px,5vw,80px);align-items:center;}
+.sb-hero h1{margin-top:18px;font-size:clamp(38px,5.4vw,68px);letter-spacing:-.042em;line-height:.98;}
+.sb-lede{margin-top:22px;font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--slate-dark);letter-spacing:-.016em;max-width:30ch;}
+.sb-ticks{display:grid;gap:12px;margin-top:28px;}
+.sb-ticks li{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:600;letter-spacing:-.014em;}
+.sb-ticks svg{flex:0 0 auto;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--blue-wash);
+  fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------- plan card: the price is the headline ---------- */
+.sb-plan{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(24px,3vw,34px);scroll-margin-top:calc(var(--head-h) + 24px);
+  box-shadow:0 2px 4px rgba(10,12,14,.04),0 30px 60px -30px rgba(10,12,14,.35);}
+.sb-plan::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;border-radius:18px 18px 0 0;background:var(--gold);}
+.sb-plan-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.sb-plan-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);}
+.sb-badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7A5714;
+  background:#FCF4E2;border:1px solid rgba(184,134,43,.4);border-radius:999px;padding:4px 10px;}
+.sb-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin-top:14px;}
+.sb-price-sm{flex-basis:100%;font-size:16px;font-weight:650;color:var(--slate-dark);}
+.sb-price b{font-size:clamp(60px,7vw,86px);font-weight:850;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums;}
+.sb-per{font-size:18px;font-weight:650;color:var(--slate-dark);}
+.sb-week{margin-top:8px;font-size:14.5px;color:var(--slate);}
+.sb-plan .sb-btn{margin-top:22px;}
+.sb-monthly{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);}
+.sb-monthly p{font-size:14.5px;line-height:1.5;color:var(--slate-dark);}
+.sb-monthly p b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px;}
+.sb-monthly .btn{margin-top:14px;height:46px;}
+.sb-terms{margin-top:14px;font-size:12.5px;color:var(--slate);text-align:center;}
+
+/* ---------- trust strip ---------- */
+.sb-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,64px);
+  padding-top:24px;border-top:1px solid var(--line);}
+.sb-trust li{display:flex;align-items:flex-start;gap:12px;}
+.sb-trust svg{flex:0 0 auto;width:24px;height:24px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.sb-trust span{font-size:13px;line-height:1.4;color:var(--slate);}
+.sb-trust b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.014em;}
+
+/* ---------- why it matters ---------- */
+.sb-letter{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);align-items:center;}
+.sb-letter h2{max-width:18ch;}
+.sb-letter p:not(.kicker){margin-top:18px;font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:var(--ink-soft);max-width:56ch;}
+.sb-ph{aspect-ratio:4/3;min-height:0;}
+
+/* ---------- benefits ---------- */
+.sb-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);}
+.sb-why li{padding:26px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);}
+.sb-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--blue);color:#fff;}
+.sb-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.sb-why h3{margin-top:18px;font-size:19px;letter-spacing:-.024em;}
+.sb-why p{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--slate-dark);}
+
+/* ---------- FAQ ---------- */
+.sb-faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:start;}
+.sb-faq{border-top:2px solid var(--ink);}
+.sb-faq details{border-bottom:1px solid var(--line);}
+.sb-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 0;font-size:17px;font-weight:700;letter-spacing:-.018em;}
+.sb-faq summary::-webkit-details-marker{display:none;}
+.sb-faq summary::after{content:'+';flex:0 0 auto;font-size:24px;font-weight:400;line-height:1;color:var(--blue);transition:transform .2s var(--ease);}
+.sb-faq details[open] summary::after{transform:rotate(45deg);}
+.sb-faq details p{padding:0 0 20px;font-size:15.5px;line-height:1.6;color:var(--slate-dark);max-width:60ch;}
+
+/* ---------- closing ask ---------- */
+.sb-cta{background:var(--ink);color:#fff;padding-block:clamp(48px,6vw,80px);position:relative;overflow:hidden;}
+.sb-cta::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(50% 120% at 100% 0%,rgba(184,134,43,.28),transparent 60%);}
+.sb-cta-grid{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;}
+.sb-cta h2{margin-top:0;color:#fff;}
+.sb-cta p{margin-top:10px;font-size:17px;color:rgba(255,255,255,.72);}
+.sb-cta-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.sb-cta-alt{font-size:15px;font-weight:650;color:rgba(255,255,255,.82);text-decoration:underline;text-underline-offset:4px;}
+.sb-cta-alt:hover{color:#fff;}
+
+/* ---------- phones: sticky price bar ---------- */
+.sb-bar{display:none;}
+
+@media (max-width:1080px){
+  .sb-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);}
+  .sb-why{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:900px){
+  .sb-hero-grid,.sb-letter,.sb-faq-wrap{grid-template-columns:minmax(0,1fr);}
+  .sb-plan{max-width:480px;}
+  .sb-trust{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px;}
+}
+@media (max-width:620px){
+  .sb-hero-copy{text-align:center;}
+  .sb-lede{margin-inline:auto;}
+  .sb-ticks{display:inline-grid;text-align:left;}
+  .sb-plan{margin-inline:auto;width:100%;}
+  .sb-why{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .sb-why li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:18px;}
+  .sb-ico{grid-row:span 2;}
+  .sb-why h3{margin-top:2px;font-size:17.5px;}
+  .sb-why p{margin-top:4px;}
+  .sb-cta-actions{width:100%;flex-direction:column;align-items:stretch;text-align:center;}
+  .sb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+    box-shadow:0 -10px 24px -16px rgba(10,12,14,.35);transform:translateY(110%);transition:transform .3s var(--ease);}
+  .sb-bar.is-on{transform:none;}
+  .sb-bar p{font-size:14px;color:var(--slate-dark);}
+  .sb-bar b{font-size:22px;letter-spacing:-.03em;color:var(--ink);margin-right:2px;}
+  .sb-bar .btn{height:44px;padding:0 22px;}
+}

@@ -5,17 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subscribe — The Clare Echo</title>
-<meta name="description" content="Local news matters. Subscribe to The Clare Echo from €3 a month or €69.99 a year and back independent journalism in County Clare.">
+<meta name="description" content="Subscribe to The Clare Echo for just €69.99 a year. Full access to premium articles, a cleaner reading experience, and independent local journalism for County Clare.">
 <meta name="theme-color" content="#0080FF">
 <meta property="og:site_name" content="The Clare Echo">
 <meta property="og:title" content="Subscribe — The Clare Echo">
-<meta property="og:description" content="Local news matters. Subscribe to The Clare Echo from €3 a month or €69.99 a year and back independent journalism in County Clare.">
+<meta property="og:description" content="Subscribe to The Clare Echo for just €69.99 a year. Full access to premium articles, a cleaner reading experience, and independent local journalism for County Clare.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/blocks.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/advertise.css">
+<link rel="stylesheet" href="assets/css/subscribe.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,162 +25,211 @@
 <div class="util">
   <div class="wrap">
     <nav class="util-links" aria-label="Reader services">
-      <a href="subscribe.html">Job Watch</a>
-      <a href="digital-edition.html">Digital Edition</a>
-      <a href="advertise.html">Advertise</a>
+      <a>Job Watch</a>
+      <a>Digital Edition</a>
+      <a>Advertise</a>
     </nav>
   </div>
 </div>
 <header class="brandbar">
   <div class="wrap hdr">
     <button class="hdr-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h11M4 12h16M4 17.5h8"/></svg></button>
-    <a class="hdr-logo" href="index.html" aria-label="The Clare Echo — home"><span class="logo logo--invert"><svg viewBox="0 0 1185.3 613" aria-hidden="true" focusable="false"><use href="#lg-s"/></svg></span></a>
+    <a class="hdr-logo" aria-label="The Clare Echo — home"><span class="logo logo--invert"><svg viewBox="0 0 1185.3 613" aria-hidden="true" focusable="false"><use href="#lg-s"/></svg></span></a>
     <nav class="hdr-nav" aria-label="Sections">
-      <div class="sec-item has-sub"><a href="section/news.html">News</a><div class="submenu"><div class="submenu-in">
-        <a class="submenu-top" href="topic/latest-news.html">Latest News</a>
+      <div class="sec-item has-sub"><a>News</a><div class="submenu"><div class="submenu-in">
+        <a class="submenu-top">Latest News</a>
         <div class="submenu-group"><p>Regional</p>
-          <a href="topic/ennis.html">Ennis</a>
-          <a href="topic/shannon.html">Shannon</a>
-          <a href="topic/east-clare.html">East Clare</a>
-          <a href="topic/west-clare.html">West Clare</a>
-          <a href="topic/north-clare.html">North Clare</a>
-          <a href="topic/gort-south-galway.html">Gort &amp; South Galway</a>
+          <a>Ennis</a>
+          <a>Shannon</a>
+          <a>East Clare</a>
+          <a>West Clare</a>
+          <a>North Clare</a>
+          <a>Gort &amp; South Galway</a>
         </div>
-        <a class="submenu-top" href="topic/courts-crime.html">Courts &amp; Crime</a>
-        <a class="submenu-top" href="topic/education.html">Education</a>
-        <a class="submenu-top" href="topic/politics.html">Politics</a>
+        <a class="submenu-top">Courts &amp; Crime</a>
+        <a class="submenu-top">Education</a>
+        <a class="submenu-top">Politics</a>
       </div></div></div>
-      <div class="sec-item has-sub"><a href="section/sport.html">Sport</a><div class="submenu"><div class="submenu-in">
+      <div class="sec-item has-sub"><a>Sport</a><div class="submenu"><div class="submenu-in">
         <div class="submenu-group"><p>GAA</p>
-          <a href="topic/hurling.html">Hurling</a>
-          <a href="topic/football.html">Football</a>
+          <a>Hurling</a>
+          <a>Football</a>
         </div>
-        <a class="submenu-top" href="topic/soccer.html">Soccer</a>
-        <a class="submenu-top" href="topic/rugby.html">Rugby</a>
-        <a class="submenu-top" href="topic/golf.html">Golf</a>
-        <a class="submenu-top" href="topic/greyhounds.html">Greyhounds</a>
+        <a class="submenu-top">Soccer</a>
+        <a class="submenu-top">Rugby</a>
+        <a class="submenu-top">Golf</a>
+        <a class="submenu-top">Greyhounds</a>
       </div></div></div>
-      <a href="section/business.html">Business</a>
-      <a href="section/podcasts.html">Podcasts</a>
-      <a href="contributors.html">Contributors</a>
+      <a>Business</a>
+      <a>Podcasts</a>
+      <a>Contributors</a>
     </nav>
     <div class="hdr-actions">
-      <a class="hdr-ad" href="advertise.html">Advertise</a>
-      <a class="hdr-sub" href="subscribe.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9L12 3.5z"/></svg>Subscribe</a>
-      <a class="hdr-user" href="subscribe.html" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></a>
+      <a class="hdr-ad">Advertise</a>
+      <a class="hdr-sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9L12 3.5z"/></svg>Subscribe</a>
+      <a class="hdr-user" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></a>
     </div>
   </div>
 </header>
 <nav class="secnav" aria-label="Sections">
   <div class="wrap">
     <div class="seclist">
-      <a class="sec-ad" href="advertise.html">Advertise</a>
-      <a href="section/news.html">News</a>
-      <a href="section/sport.html">Sport</a>
-      <a href="section/business.html">Business</a>
-      <a href="section/podcasts.html">Podcasts</a>
-      <a href="contributors.html">Contributors</a>
+      <a class="sec-ad">Advertise</a>
+      <a>News</a>
+      <a>Sport</a>
+      <a>Business</a>
+      <a>Podcasts</a>
+      <a>Contributors</a>
     </div>
   </div>
 </nav>
 
-<main id="main">
+<main id="main" class="sb">
+
+  <!-- Hero: the price is the headline act -->
+  <section class="sb-hero" aria-labelledby="sb-title">
+    <div class="wrap sb-hero-grid">
+      <div class="sb-hero-copy">
+        <p class="kicker kicker--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Subscribe</p>
+        <h1 id="sb-title">Subscribe now to The Clare Echo.</h1>
+        <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
+        <ul class="sb-ticks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Full access to every premium article</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>A cleaner reading experience</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Independent local journalism, safeguarded</li>
+        </ul>
+      </div>
+      <div class="sb-plan" id="plans">
+          <div class="sb-plan-top">
+            <p class="sb-plan-label">Annual</p>
+            <span class="sb-badge">Best value</span>
+          </div>
+          <p class="sb-price"><span class="sb-price-sm">For just</span><b>&euro;69.99</b><span class="sb-per">a year</span></p>
+          <p class="sb-week">That&rsquo;s less than &euro;1.35 a week.</p>
+          <a class="btn sb-btn btn--lg btn--block" href="#">Subscribe now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <div class="sb-monthly">
+            <p><b>Prefer to pay monthly?</b> Get your first six months for &euro;3 a month, then &euro;8 per month after.</p>
+            <a class="btn btn--ghost btn--block" href="#">Choose monthly</a>
+          </div>
+          <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
+        </div>
+    </div>
+    <div class="wrap">
+      <ul class="sb-trust" aria-label="Why it&rsquo;s safe to subscribe">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><span><b>Cancel anytime</b>T&amp;Cs apply</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span><b>Secure checkout</b>Pay by card</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><b>Based in Ennis</b>Local since 2018</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Free every Thursday</b>The paper stays free</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why it matters: the Echo's own words -->
+  <section class="band band--wash">
+    <div class="wrap sb-letter">
+      <div>
+        <p class="kicker">Why it matters</p>
+        <h2>The Clare Echo is here because our readers are.</h2>
+        <p>Whether you rely on us for breaking local news, follow our election coverage, or check in every week for News, GAA and community stories &mdash; you&rsquo;re why we do this.</p>
+        <p>We invest in independent local journalism, and your support helps safeguard its future. By becoming a subscriber, you gain full access to all our premium articles, enjoy a cleaner reading experience, and help us grow what we offer you.</p>
+      </div>
+      <div class="ad-ph sb-ph"><span class="ad-ph-tag">Placeholder</span><span class="ad-ph-label">Graphic: the newsroom or a Clare scene</span></div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
   <section class="band">
     <div class="wrap">
-      <div class="subs-grid">
-    <div class="subs-copy">
-      <p class="kicker">Subscribe</p>
-      <h2 style="margin-top:13px">Local News Matters</h2>
-      <svg class="subs-scribble" viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M4 14C210 4 620 8 996 26 620 18 210 22 4 14Z"/>
-      <path d="M168 48C420 40 760 30 992 25 762 38 420 50 168 48Z"/>
-    </svg>
-      <p class="lede">County Clare has one newsroom of its own. Backing it is what keeps a
-      reporter in the council chamber, at the county final and outside the courthouse.</p>
-      <ul class="subs-points">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Every story on the site, on all your devices</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Echo Premium</b> &mdash; the reporting held for subscribers</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>The full digital edition every Thursday, plus the archive to 2018</span></li>
+      <header class="sb-sh">
+        <p class="kicker">What you get</p>
+        <h2>More of Clare, for less than a cuppa a week.</h2>
+      </header>
+      <ul class="sb-why">
+        <li><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><h3>Journalism you can trust</h3><p>Independent reporting from our newsroom in Ennis.</p></li>
+        <li><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><h3>Stories you won&rsquo;t find anywhere else</h3><p>Council, courts, clubs and communities &mdash; covered by us first, often only by us.</p></li>
+        <li><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><h3>Every premium article</h3><p>Full access to our exclusive stories, interviews and analysis.</p></li>
+        <li><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>A cleaner reading experience</h3><p>Fewer distractions, more of the news you came for.</p></li>
+        <li><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><h3>Our newsletter</h3><p>The stories that matter in Clare, straight to your inbox.</p></li>
+        <li><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg></span><h3>Keep Clare&rsquo;s news local</h3><p>Your subscription helps safeguard independent local journalism.</p></li>
       </ul>
-      <p class="helps">Your community is our passion. Your subscription helps The Clare Echo to continue delivering trusted information to the public on a daily basis, with in-depth news and updates that simply are not available in any other place. Local news is the most important news and with your support, we are creating an unrivalled user experience and delivering important content to give you the most informed context for the community you live in.</p>
-    </div>
-    <div class="plancard">
-      <h3>Subscribe to The Clare Echo</h3>
-
-      <div class="plan-toggle" role="tablist" aria-label="Billing period">
-        <button type="button" role="tab"
-          id="ptab-annual" aria-selected="true" aria-controls="plan-annual"
-          data-plan-tab="annual">Annually</button>
-        <button type="button" role="tab"
-          id="ptab-monthly" aria-selected="false" aria-controls="plan-monthly"
-          data-plan-tab="monthly">Monthly</button>
-      </div>
-
-      <div class="plan" id="plan-annual">
-        <p class="plan-price">
-          <b>&euro;69.99</b><span class="per">/ year</span>
-          <span class="was">&euro;96</span>
-        </p>
-        <p class="plan-note">Billed once per year.</p>
-        <span class="plan-save">Save 27%</span>
-      </div>
-      <div class="plan" id="plan-monthly" hidden>
-        <p class="plan-price">
-          <b>&euro;3</b><span class="per">/ month</span>
-          
-        </p>
-        <p class="plan-note">For your first 6 months, then &euro;8 a month.</p>
-        <span class="plan-save">Cancel any time</span>
-      </div>
-
-      <a class="btn btn--primary" href="subscribe.html">Subscribe</a>
-
-      <p class="plan-terms">By proceeding you agree to our
-        <a href="subscribe.html">Terms</a> and
-        <a href="subscribe.html">Privacy Policy</a>.</p>
-
-      <p class="plan-signin">Already have an account?
-        <a href="subscribe.html">Sign in</a></p>
-    </div>
-  </div>
     </div>
   </section>
 
-  <section class="band band--tight band--wash">
+  <!-- Proof: real premium stories -->
+  <section class="band band--wash">
     <div class="wrap">
-      <div class="sec-head"><h2>What a subscription gets you</h2></div>
-      <ul class="de-list" style="max-width:640px;margin-inline:auto;gap:14px">
-        <li style="color:var(--ink-soft)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Unlimited access to every story on clareecho.ie, on any device</span></li>
-        <li style="color:var(--ink-soft)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Echo Premium</b> &mdash; the investigations and long reads held for subscribers</span></li>
-        <li style="color:var(--ink-soft)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>The full <a href="digital-edition.html" style="color:var(--blue);font-weight:650">digital edition</a> every Thursday, page for page</span></li>
-        <li style="color:var(--ink-soft)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Every edition since 2018, fully searchable</span></li>
-        <li style="color:var(--ink-soft)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Newsletters and podcast extras</span></li>
-      </ul>
-      <p style="margin-top:30px;text-align:center;font-size:13px;color:var(--slate)">
-        Cancel any time. Student and over-66 rates available &mdash;
-        <a href="advertise.html" style="color:var(--blue);font-weight:650">talk to us</a>.
-      </p>
+      <header class="sb-sh">
+        <p class="kicker kicker--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Only in the Echo</p>
+        <h2>A taste of what you&rsquo;ll unlock.</h2>
+      </header>
+      <div class="cards cards--3 sb-stories">
+        <article class="card ">
+  <a href="story/west-clare-is-diminishing-every-day-as-calls-grow-for-planning-changes.html">
+    <div class="ph ph--32 "><img src="assets/img/west-clare-is-diminishing-every-day-as-calls-gro-sm.webp" alt="‘West Clare is diminishing every day’ as calls grow for planning changes" loading="lazy" decoding="async"></div>
+    <p class="kicker"><span class="badge-prem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Premium</span></p>
+    <h3 class="hl">‘West Clare is diminishing every day’ as calls grow for planning changes</h3>
+    <p class="stand">WEST Clare councillors have called for new national rural housing guidelines to be brought into effect as quickly as&hellip;</p>
+    <p class="meta"><b>Paige Foley</b><span class="dot"></span><time datetime="2026-08-20T19:33:07">20 August 2026</time><span class="dot"></span><span>3 min read</span></p>
+  </a>
+</article>
+        <article class="card ">
+  <a href="story/scariff-scare-was-eire-ogs-toughest-test-in-two-years-oconnor.html">
+    <div class="ph ph--32 "><img src="assets/img/scariff-scare-was-eire-ogs-toughest-test-in-two--sm.webp" alt="Scariff scare was Éire Óg's toughest test in two years – O'Connor" loading="lazy" decoding="async"></div>
+    <p class="kicker"><span class="badge-prem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Premium</span></p>
+    <h3 class="hl">Scariff scare was Éire Óg's toughest test in two years – O'Connor</h3>
+    <p class="stand">ÉIRE Óg’s senior hurlers were challenged more than they had been in the last two years when surviving a second round&hellip;</p>
+    <p class="meta"><b>Eoin Brennan</b><span class="dot"></span><time datetime="2026-08-20T14:33:52">20 August 2026</time><span class="dot"></span><span>2 min read</span></p>
+  </a>
+</article>
+        <article class="card ">
+  <a href="story/camogie-winning-starts-for-inamona-truagh-clonlara-scariff-ogonnelloe-newmarket-on-fergus.html">
+    <div class="ph ph--32 "><img src="assets/img/camogie-winning-starts-for-inamona-truagh-clonla-sm.webp" alt="CAMOGIE: Winning starts for Inamona, Truagh/Clonlara, Scariff/Ogonnelloe &amp; Newmarket-on-Fergus" loading="lazy" decoding="async"></div>
+    <p class="kicker"><span class="badge-prem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3h1.2v12H4.8V10H6zm2.4 0h7.2V7a3.6 3.6 0 0 0-7.2 0v3z"/></svg>Premium</span></p>
+    <h3 class="hl">CAMOGIE: Winning starts for Inamona, Truagh/Clonlara, Scariff/Ogonnelloe &amp; Newmarket-on-Fergus</h3>
+    <p class="stand">REIGNING champions Inagh/Kilnamona began their Clare Credit Unions Senior Camogie championship with a victory, as did&hellip;</p>
+    <p class="meta"><b>Gearóid Howley</b><span class="dot"></span><time datetime="2026-08-20T11:33:45">20 August 2026</time><span class="dot"></span><span>3 min read</span></p>
+  </a>
+</article>
+      </div>
     </div>
   </section>
 
-  <section class="band nl">
-  <div class="wrap nl-inner">
-    <div>
-      <h2>The Echo, in your inbox before the kettle boils</h2>
-      <p>Clare&rsquo;s stories, fixtures and notices &mdash; gathered every morning by our newsroom in Ennis and sent at 7am, Monday to Saturday.</p>
+  <!-- FAQ -->
+  <section class="band">
+    <div class="wrap sb-faq-wrap">
+      <header class="sb-sh">
+        <p class="kicker">Questions</p>
+        <h2>Good to know.</h2>
+      </header>
+      <div class="sb-faq">
+        <details open><summary>How much does it cost?</summary><p>&euro;69.99 a year, or &euro;3 a month for your first six months and &euro;8 a month after that.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes. You can cancel at any time. T&amp;Cs apply.</p></details>
+        <details><summary>What do I get?</summary><p>Full access to every premium article on clareecho.ie, a cleaner reading experience and our newsletter.</p></details>
+        <details><summary>Is the printed paper still free?</summary><p>Yes. The Clare Echo is free every Thursday. A subscription unlocks our premium journalism online.</p></details>
+      </div>
     </div>
-    <div>
-      <form class="nl-form" id="nl-form" novalidate>
-        <label class="vh" for="nl-email">Email address</label>
-        <input id="nl-email" type="email" name="email" placeholder="you@example.ie" required>
-        <button class="btn btn--paper" type="submit">Sign up free</button>
-      </form>
-      <p class="nl-ok" id="nl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>You&rsquo;re on the list. Watch for tomorrow&rsquo;s 7am briefing.</span></p>
-      <p class="nl-note">Free forever. Unsubscribe in one click. See our <a href="subscribe.html">privacy policy</a>.</p>
+  </section>
+
+  <!-- Closing ask -->
+  <section class="sb-cta">
+    <div class="wrap sb-cta-grid">
+      <div>
+        <h2>Back local news in Clare.</h2>
+        <p>Join today for &euro;69.99 a year. Cancel anytime.</p>
+      </div>
+      <div class="sb-cta-actions">
+        <a class="btn sb-btn btn--lg" href="#">Subscribe for &euro;69.99<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="sb-cta-alt" href="#plans">or &euro;3 a month</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 </main>
+
+<!-- phones: the price stays in reach once the plan card scrolls away -->
+<div class="sb-bar" id="sb-bar" aria-hidden="true">
+  <p><b>&euro;69.99</b> a year</p>
+  <a class="btn sb-btn" href="#" tabindex="-1">Subscribe</a>
+</div>
 
 <footer class="foot">
   <div class="wrap">
@@ -217,25 +268,25 @@
   </div>
   <div class="drawer-body">
     <nav class="drawer-nav" aria-label="Sections">
-      <div class="drawer-sec"><a href="section/news.html">News<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="drawer-sub-list"><a href="topic/latest-news.html">Latest News</a><p>Regional</p><a class="indent" href="topic/ennis.html">Ennis</a><a class="indent" href="topic/shannon.html">Shannon</a><a class="indent" href="topic/east-clare.html">East Clare</a><a class="indent" href="topic/west-clare.html">West Clare</a><a class="indent" href="topic/north-clare.html">North Clare</a><a class="indent" href="topic/gort-south-galway.html">Gort &amp; South Galway</a><a href="topic/courts-crime.html">Courts &amp; Crime</a><a href="topic/education.html">Education</a><a href="topic/politics.html">Politics</a></div></div>
-      <div class="drawer-sec"><a href="section/sport.html">Sport<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="drawer-sub-list"><p>GAA</p><a class="indent" href="topic/hurling.html">Hurling</a><a class="indent" href="topic/football.html">Football</a><a href="topic/soccer.html">Soccer</a><a href="topic/rugby.html">Rugby</a><a href="topic/golf.html">Golf</a><a href="topic/greyhounds.html">Greyhounds</a></div></div>
-      <a href="section/business.html">Business<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="section/podcasts.html">Podcasts<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="contributors.html">Contributors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="section/premium.html" class="is-premium">Premium<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <div class="drawer-sec"><a>News<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="drawer-sub-list"><a>Latest News</a><p>Regional</p><a class="indent">Ennis</a><a class="indent">Shannon</a><a class="indent">East Clare</a><a class="indent">West Clare</a><a class="indent">North Clare</a><a class="indent">Gort &amp; South Galway</a><a>Courts &amp; Crime</a><a>Education</a><a>Politics</a></div></div>
+      <div class="drawer-sec"><a>Sport<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><div class="drawer-sub-list"><p>GAA</p><a class="indent">Hurling</a><a class="indent">Football</a><a>Soccer</a><a>Rugby</a><a>Golf</a><a>Greyhounds</a></div></div>
+      <a>Business<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a>Podcasts<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a>Contributors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="is-premium">Premium<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     </nav>
     <div class="drawer-sub">
       <button type="button" class="drawer-search" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Search the Echo</button>
-      <a href="digital-edition.html">Digital Edition</a>
-      <a href="subscribe.html">Job Watch</a>
-      <a href="obituaries.html">Obituaries &amp; Notices</a>
-      <a href="advertise.html">Advertise with us</a>
-      <a href="subscribe.html">Contact the newsroom</a>
+      <a>Digital Edition</a>
+      <a>Job Watch</a>
+      <a>Obituaries &amp; Notices</a>
+      <a>Advertise with us</a>
+      <a>Contact the newsroom</a>
     </div>
   </div>
   <div class="drawer-foot">
-    <a class="btn btn--primary btn--block" href="subscribe.html">Subscribe from &euro;3</a>
-    <a class="btn btn--ghost btn--block" href="subscribe.html">Sign in</a>
+    <a class="btn btn--primary btn--block">Subscribe from &euro;3</a>
+    <a class="btn btn--ghost btn--block">Sign in</a>
   </div>
 </aside>
 <div class="search" id="search" data-index="data/search.json" role="dialog" aria-modal="true" aria-label="Search">

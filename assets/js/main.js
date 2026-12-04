@@ -310,6 +310,25 @@
     });
   })();
 
+  /* ---------- subscribe: sticky price bar on phones ----------
+     Shows once the plan card has scrolled away, hides again at the closing
+     ask so the two never compete. */
+  (function () {
+    var bar = $('#sb-bar'), plan = $('#plans'), cta = $('.sb-cta');
+    if (!bar || !plan || !('IntersectionObserver' in window)) return;
+    var planGone = false, ctaShown = false;
+    function sync() {
+      var on = planGone && !ctaShown;
+      bar.classList.toggle('is-on', on);
+      bar.setAttribute('aria-hidden', String(!on));
+      $('a', bar).tabIndex = on ? 0 : -1;
+    }
+    new IntersectionObserver(function (e) {
+      planGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; sync();
+    }).observe(plan);
+    if (cta) new IntersectionObserver(function (e) { ctaShown = e[0].isIntersecting; sync(); }).observe(cta);
+  })();
+
   /* ---------- advertise: planner size list ----------
      On narrow screens the list becomes a sideways rail; start it on the
      size that is lit rather than leaving it off-screen. */

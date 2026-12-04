@@ -2002,45 +2002,169 @@ ${searchOverlay()}
 ${tail()}`;
 }
 
+/* ---------------------------------------------------------------- subscribe
+   Price-led: the annual plan is the hero. Prices come from PLANS so the
+   homepage panel and this page never disagree. Same visual language as
+   the Advertise page (its stylesheet supplies the shared atoms). */
+const SB_ICO = {
+  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  read: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>',
+  card: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>'
+};
+const SB_WEEK = (parseFloat(PLANS.annual.price.replace(/[^\d.]/g, '')) / 52); // 69.99 / 52 = 1.346
+const SB_WHY = [
+  ['shield', 'Journalism you can trust', 'Independent reporting from our newsroom in Ennis.'],
+  ['pin', 'Stories you won&rsquo;t find anywhere else', 'Council, courts, clubs and communities &mdash; covered by us first, often only by us.'],
+  ['lock', 'Every premium article', 'Full access to our exclusive stories, interviews and analysis.'],
+  ['read', 'A cleaner reading experience', 'Fewer distractions, more of the news you came for.'],
+  ['mail', 'Our newsletter', 'The stories that matter in Clare, straight to your inbox.'],
+  ['heart', 'Keep Clare&rsquo;s news local', 'Your subscription helps safeguard independent local journalism.']
+];
+const SB_FAQ = [
+  ['How much does it cost?', `${PLANS.annual.price} a year, or ${PLANS.monthly.price} a month for your first six months and &euro;8 a month after that.`],
+  ['Can I cancel?', 'Yes. You can cancel at any time. T&amp;Cs apply.'],
+  ['What do I get?', 'Full access to every premium article on clareecho.ie, a cleaner reading experience and our newsletter.'],
+  ['Is the printed paper still free?', 'Yes. The Clare Echo is free every Thursday. A subscription unlocks our premium journalism online.']
+];
+
+// the plan card: annual leads, monthly sits underneath as the alternative
+function sbPlan(id) {
+  return `<div class="sb-plan" id="${id}">
+          <div class="sb-plan-top">
+            <p class="sb-plan-label">Annual</p>
+            <span class="sb-badge">Best value</span>
+          </div>
+          <p class="sb-price"><span class="sb-price-sm">For just</span><b>${PLANS.annual.price}</b><span class="sb-per">a year</span></p>
+          <p class="sb-week">That&rsquo;s less than &euro;${(Math.ceil(SB_WEEK * 100) / 100).toFixed(2)} a week.</p>
+          <a class="btn sb-btn btn--lg btn--block" href="#">Subscribe now${ico.arrow}</a>
+          <div class="sb-monthly">
+            <p><b>Prefer to pay monthly?</b> Get your first six months for ${PLANS.monthly.price} a month, then &euro;8 per month after.</p>
+            <a class="btn btn--ghost btn--block" href="#">Choose monthly</a>
+          </div>
+          <p class="sb-terms">Cancel anytime. T&amp;Cs apply.</p>
+        </div>`;
+}
+
 function buildSubscribe() {
+  const exclusives = feed.filter(p => PREM(p) && p.file).slice(0, 3);
   return head({
     title: 'Subscribe — The Clare Echo',
-    desc: 'Local news matters. Subscribe to The Clare Echo from €3 a month or €69.99 a year and back independent journalism in County Clare.'
+    desc: `Subscribe to The Clare Echo for just ${PLANS.annual.price.replace('&euro;', '€')} a year. Full access to premium articles, a cleaner reading experience, and independent local journalism for County Clare.`,
+    css: ['advertise', 'subscribe']
   }) + `
 ${siteHeader('')}
 
-<main id="main">
+<main id="main" class="sb">
+
+  <!-- Hero: the price is the headline act -->
+  <section class="sb-hero" aria-labelledby="sb-title">
+    <div class="wrap sb-hero-grid">
+      <div class="sb-hero-copy">
+        <p class="kicker kicker--gold">${ico.lock}Subscribe</p>
+        <h1 id="sb-title">Subscribe now to The Clare Echo.</h1>
+        <p class="sb-lede">If you&rsquo;re here, you care about County Clare &mdash; and so do we.</p>
+        <ul class="sb-ticks">
+          <li>${ico.check}Full access to every premium article</li>
+          <li>${ico.check}A cleaner reading experience</li>
+          <li>${ico.check}Independent local journalism, safeguarded</li>
+        </ul>
+      </div>
+      ${sbPlan('plans')}
+    </div>
+    <div class="wrap">
+      <ul class="sb-trust" aria-label="Why it&rsquo;s safe to subscribe">
+        <li>${SB_ICO.x}<span><b>Cancel anytime</b>T&amp;Cs apply</span></li>
+        <li>${SB_ICO.card}<span><b>Secure checkout</b>Pay by card</span></li>
+        <li>${SB_ICO.pin}<span><b>Based in Ennis</b>Local since 2018</span></li>
+        <li>${SB_ICO.read}<span><b>Free every Thursday</b>The paper stays free</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why it matters: the Echo's own words -->
+  <section class="band band--wash">
+    <div class="wrap sb-letter">
+      <div>
+        <p class="kicker">Why it matters</p>
+        <h2>The Clare Echo is here because our readers are.</h2>
+        <p>Whether you rely on us for breaking local news, follow our election coverage, or check in every week for News, GAA and community stories &mdash; you&rsquo;re why we do this.</p>
+        <p>We invest in independent local journalism, and your support helps safeguard its future. By becoming a subscriber, you gain full access to all our premium articles, enjoy a cleaner reading experience, and help us grow what we offer you.</p>
+      </div>
+      ${adPh('Graphic: the newsroom or a Clare scene', 'sb-ph')}
+    </div>
+  </section>
+
+  <!-- Benefits -->
   <section class="band">
     <div class="wrap">
-      ${subsPanel()}
-    </div>
-  </section>
-
-  <section class="band band--tight band--wash">
-    <div class="wrap">
-      <div class="sec-head"><h2>What a subscription gets you</h2></div>
-      <ul class="de-list" style="max-width:640px;margin-inline:auto;gap:14px">
-        <li style="color:var(--ink-soft)">${ico.check}<span>Unlimited access to every story on clareecho.ie, on any device</span></li>
-        <li style="color:var(--ink-soft)">${ico.check}<span><b>Echo Premium</b> &mdash; the investigations and long reads held for subscribers</span></li>
-        <li style="color:var(--ink-soft)">${ico.check}<span>The full <a href="{{B}}digital-edition.html" style="color:var(--blue);font-weight:650">digital edition</a> every Thursday, page for page</span></li>
-        <li style="color:var(--ink-soft)">${ico.check}<span>Every edition since 2018, fully searchable</span></li>
-        <li style="color:var(--ink-soft)">${ico.check}<span>Newsletters and podcast extras</span></li>
+      <header class="sb-sh">
+        <p class="kicker">What you get</p>
+        <h2>More of Clare, for less than a cuppa a week.</h2>
+      </header>
+      <ul class="sb-why">
+        ${SB_WHY.map(([i, t, d]) => `<li><span class="sb-ico">${SB_ICO[i]}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n        ')}
       </ul>
-      <p style="margin-top:30px;text-align:center;font-size:13px;color:var(--slate)">
-        Cancel any time. Student and over-66 rates available &mdash;
-        <a href="{{B}}advertise.html" style="color:var(--blue);font-weight:650">talk to us</a>.
-      </p>
     </div>
   </section>
 
-  ${newsletter()}
+  <!-- Proof: real premium stories -->
+  <section class="band band--wash">
+    <div class="wrap">
+      <header class="sb-sh">
+        <p class="kicker kicker--gold">${ico.lock}Only in the Echo</p>
+        <h2>A taste of what you&rsquo;ll unlock.</h2>
+      </header>
+      <div class="cards cards--3 sb-stories">
+        ${exclusives.map(p => card(p, { stand: true })).join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band">
+    <div class="wrap sb-faq-wrap">
+      <header class="sb-sh">
+        <p class="kicker">Questions</p>
+        <h2>Good to know.</h2>
+      </header>
+      <div class="sb-faq">
+        ${SB_FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing ask -->
+  <section class="sb-cta">
+    <div class="wrap sb-cta-grid">
+      <div>
+        <h2>Back local news in Clare.</h2>
+        <p>Join today for ${PLANS.annual.price} a year. Cancel anytime.</p>
+      </div>
+      <div class="sb-cta-actions">
+        <a class="btn sb-btn btn--lg" href="#">Subscribe for ${PLANS.annual.price}${ico.arrow}</a>
+        <a class="sb-cta-alt" href="#plans">or ${PLANS.monthly.price} a month</a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- phones: the price stays in reach once the plan card scrolls away -->
+<div class="sb-bar" id="sb-bar" aria-hidden="true">
+  <p><b>${PLANS.annual.price}</b> a year</p>
+  <a class="btn sb-btn" href="#" tabindex="-1">Subscribe</a>
+</div>
 
 ${footer()}
 ${drawer()}
 ${searchOverlay()}
 ${tail()}`;
 }
+
 
 function buildDigital() {
   const covers = withFile(latest).slice(0, 4);
@@ -2092,7 +2216,7 @@ function write(rel, html, depth) {
 
 let bytes = 0, pages = 0;
 bytes += write('index.html', buildHome(), 0); pages++;
-bytes += write('subscribe.html', buildSubscribe(), 0); pages++;
+bytes += write('subscribe.html', navAsGuide(buildSubscribe()), 0); pages++;
 bytes += write('advertise.html', navAsGuide(buildAdvertise()), 0); pages++;
 bytes += write('obituaries.html', buildObituaries(), 0); pages++;
 TOPICS.forEach(t => { bytes += write(`topic/${t.slug}.html`, buildTopic(t), 1); pages++; });
